@@ -23,3 +23,12 @@ add_executable(main
     main.cpp
 )
 target_link_libraries(main PRIVATE raylib)
+
+# Find libmusicbrainz5
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(MB5 REQUIRED libmusicbrainz5)
+
+# gemini 9:40 pm 11/24/26 was helping us fix linking the libraries together
+# Add include directories and link libraries to your "main" executable
+target_include_directories(main PRIVATE ${MB5_INCLUDE_DIRS})
+target_link_libraries(main PRIVATE raylib musicbrainz5cc ${MB5_LIBRARIES})
